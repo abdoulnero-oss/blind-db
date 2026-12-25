@@ -1,0 +1,32 @@
+{
+  "name": "blind-db",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Zero-Trust Encrypted SQL Proxy & Live Split-Screen Demo (AES-256-GCM + AAD, HMAC Blind Indexes, Encrypted 256-bit Bloom Filters & Dyadic Range Tokens)",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --workspace @blind-db/server run dev",
+    "dev:web": "npm --workspace @blind-db/web run dev",
+    "build": "node scripts/build.mjs",
+    "start": "node apps/server/dist/index.js",
+    "test": "node scripts/run-tests.mjs",
+    "typecheck": "tsc -b tsconfig.json",
+    "bench": "tsx packages/crypto/src/bench.ts",
+    "proxy": "node --no-warnings node_modules/tsx/dist/cli.mjs packages/pg-proxy/src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.7"
+  }
+}

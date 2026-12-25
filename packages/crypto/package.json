@@ -1,0 +1,45 @@
+{
+  "name": "@blind-db/crypto",
+  "version": "1.0.0",
+  "description": "Zero-Trust client-side cryptographic engine: Envelope Encryption (KEK->DEK), 64-byte block padding, HKDF-SHA256, AES-256-GCM with versioned multi-tenant AAD, HMAC Blind Indexes, Encrypted 256-bit Bloom Filters, and 32-bit Dyadic Range Tokens (integers & UNIX dates).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "blind-db",
+    "searchable-encryption",
+    "sse",
+    "zero-trust",
+    "aes-256-gcm",
+    "envelope-encryption",
+    "blind-index",
+    "bloom-filter",
+    "dyadic-range",
+    "postgresql"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

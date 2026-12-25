@@ -1,0 +1,31 @@
+# Render Blueprint — blind-db Zero-Trust Cloud Server & Live Demo connected to Neon PostgreSQL 16
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: blind-db-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: PROXY_HOST
+        value: "127.0.0.1"
+      - key: PROXY_PORT
+        value: "5433"
+      - key: ENABLE_EMBEDDED_PROXY
+        value: "true"
+      - key: AUDIT_SERVER_URL
+        value: "http://127.0.0.1:4000"
+      # Set your Neon Serverless PostgreSQL 16 connection string in the Render Dashboard:
+      # postgresql://<user>:<password>@ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # Optional: 64-char hex KEK for the embedded proxy (leave unset for demo dev fallback)
+      - key: BLIND_DB_KEK_HEX
+        sync: false

@@ -1,0 +1,40 @@
+# Fly.io Deployment Configuration — blind-db (HTTPS Web + Optional TCP Wire Proxy 5433)
+# Connect to Neon PostgreSQL 16 via:
+#   fly secrets set DATABASE_URL="postgresql://<user>:<pass>@ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require"
+app = "blind-db-demo"
+primary_region = "cdg"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "4000"
+  HOST = "0.0.0.0"
+  PROXY_HOST = "0.0.0.0"
+  PROXY_PORT = "5433"
+  ENABLE_EMBEDDED_PROXY = "true"
+  AUDIT_SERVER_URL = "http://127.0.0.1:4000"
+
+[http_service]
+  internal_port = 4000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/health"
+
+# Optional dedicated TCP Wire Proxy port for external psql / pg connections
+[[services]]
+  protocol = "tcp"
+  internal_port = 5433
+
+  [[services.ports]]
+    port = 5433
+    handlers = ["tls"]

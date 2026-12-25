@@ -1,0 +1,18 @@
+{
+  "name": "@blind-db/server",
+  "version": "1.0.0",
+  "description": "Zero-Trust Blind Cloud Server (Express + PostgreSQL 16 GIN / Node 22 SQLite). Stores only ciphertext and opaque cryptographic tokens; holds zero keys.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "node --no-warnings ./node_modules/tsx/dist/cli.mjs watch src/index.ts || tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --no-warnings dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.0.1",
+    "pg": "^8.13.3"
+  }
+}
